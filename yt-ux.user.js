@@ -3,6 +3,8 @@
 // @namespace    yt-ux
 // @version      1.0.0
 // @description  Remember YouTube quality, skip SponsorBlock segments, and expand theater mode.
+// @updateURL    https://raw.githubusercontent.com/galacticmice/yT-UX/master/yt-ux.user.js
+// @downloadURL  https://raw.githubusercontent.com/galacticmice/yT-UX/master/yt-ux.user.js
 // @match        https://www.youtube.com/*
 // @noframes
 // @run-at       document-idle
