@@ -1,8 +1,10 @@
 // ==UserScript==
-// @name         YouTube UX
-// @namespace    yt-ux
+// @name         yT-UX
+// @namespace    https://github.com/galacticmice/yT-UX
 // @version      1.0.0
 // @description  Remember YouTube quality, skip SponsorBlock segments, and expand theater mode.
+// @homepageURL  https://github.com/galacticmice/yT-UX
+// @supportURL   https://github.com/galacticmice/yT-UX/issues
 // @updateURL    https://raw.githubusercontent.com/galacticmice/yT-UX/master/yt-ux.user.js
 // @downloadURL  https://raw.githubusercontent.com/galacticmice/yT-UX/master/yt-ux.user.js
 // @match        https://www.youtube.com/*
