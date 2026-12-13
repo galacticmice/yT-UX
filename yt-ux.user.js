@@ -1,6 +1,7 @@
 // ==UserScript==
 // @name         yT-UX
 // @namespace    https://github.com/galacticmice/yT-UX
+// @author       galacticmice
 // @version      1.0.0
 // @description  Remember YouTube quality, skip SponsorBlock segments, and expand theater mode.
 // @homepageURL  https://github.com/galacticmice/yT-UX
@@ -361,15 +362,34 @@
     event.stopPropagation();
   }
 
+  function observeTheater(state, watch) {
+    let theater = false;
+    function notifyResize() {
+      const next = watch.hasAttribute('theater');
+      if (theater === next) return;
+      theater = next;
+      if (state.watch === watch && watch.isConnected && !watch.hidden && !watch.hasAttribute('fullscreen') &&
+          !document.fullscreenElement && isCurrent(state)) {
+        document.dispatchEvent(new Event('resize', { bubbles: true }));
+      }
+    }
+
+    state.theaterObserver = new MutationObserver(notifyResize);
+    state.theaterObserver.observe(watch, { attributeFilter: ['theater'] });
+    notifyResize();
+  }
+
   function refresh(state, playingVideo) {
     const watch = [...page.document.querySelectorAll(watchSelector)].find(node => !node.hidden &&
       (!node.hasAttribute('video-id') || node.getAttribute('video-id') === state.id));
     if (!watch) return true;
     if (state.watch !== watch) {
+      state.theaterObserver?.disconnect();
       state.watch?.removeAttribute('data-yt-ux-watch');
       state.labelNode?.remove();
       state.watch = watch;
       watch.setAttribute('data-yt-ux-watch', '');
+      observeTheater(state, watch);
     }
     const player = watch.querySelector('#movie_player.html5-video-player');
     if (state.player !== player) {
@@ -407,6 +427,7 @@
 
   function endWatch() {
     if (!active) return;
+    active.theaterObserver?.disconnect();
     active.controller.abort();
     clearTimeout(active.timer);
     active.labelNode?.remove();
