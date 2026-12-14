@@ -6,8 +6,8 @@
 // @description  Remember YouTube quality, skip SponsorBlock segments, and expand theater mode.
 // @homepageURL  https://github.com/galacticmice/yT-UX
 // @supportURL   https://github.com/galacticmice/yT-UX/issues
-// @updateURL    https://raw.githubusercontent.com/galacticmice/yT-UX/master/yt-ux.user.js
-// @downloadURL  https://raw.githubusercontent.com/galacticmice/yT-UX/master/yt-ux.user.js
+// @updateURL    https://raw.githubusercontent.com/galacticmice/yT-UX/main/yt-ux.user.js
+// @downloadURL  https://raw.githubusercontent.com/galacticmice/yT-UX/main/yt-ux.user.js
 // @match        https://www.youtube.com/*
 // @noframes
 // @run-at       document-idle
